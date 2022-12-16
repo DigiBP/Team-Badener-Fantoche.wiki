@@ -70,7 +70,7 @@ The laboratory conducts the following tests:
 
 The lab researcher who receives the order (blood sample registration form) from the customer will check and approve the order. If the order is incomplete, the lab researcher will reject the order and the costumer is autmaticly infromed over email. 
 
-![image](https://user-images.githubusercontent.com/115649575/208102854-cebe962b-967d-462e-a0d4-cd12e27da3a1.png)
+![image](https://user-images.githubusercontent.com/115649575/208114745-4c7accf0-550d-484d-9334-6999a35dbbe1.png)
 The secenarion is trigged  if the order is not complete (the token is on the service task "Cancel Order"). Witch will triger a webhock. When the webhock is triggerd Camunda also sends the bussiness key of the process instance to make, witch then can be used to identifiy the correct column (ordr) in the excel sheet and therefore inform the right costumer.
 
 ![image](https://user-images.githubusercontent.com/109915772/208090538-73fd1997-7c50-4f2f-8a18-0659b8ddf581.png)
