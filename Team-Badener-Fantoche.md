@@ -87,7 +87,7 @@ placeholder (pricing dmn)
 Both the report and invoice will be sent to the customer using make.
 ![image](https://user-images.githubusercontent.com/115649575/208117023-d4ca6299-b3d2-40ff-ab3b-a34444ab64c3.png)
 The scenario is triggerd by camunda over a webhook. During this step, Camunda also sends the business-key and process-instance-id to make. The bussiness key is then used to make a REST-API (post) request to camunda to ask for the results of the diagnosis and the price of the job. This information is then together with the infos gathered from the form response used to inform the costumer.
-placeholder (auto-generated invoice)
+![image](https://user-images.githubusercontent.com/115649575/208120034-ff170b46-470a-4bb6-930e-9cebe5ae8539.png)
 
 
 
