@@ -111,11 +111,8 @@ _(Should align with what Sergio's will put in BPMN)_
 * Reduction in human error​
 * Improved reliability with less reliance on analog systems
 
-**Next Steps**
+**Future**
 
-comments by professors:
-before digitalisation and after digitalisation
-scenario 
-future steps
+
 
 
