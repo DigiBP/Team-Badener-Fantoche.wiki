@@ -52,7 +52,7 @@ With Make (formerly Integromat),  **Blood Sample Registration** (in **Google She
 
 ![WhatsApp Image 2022-12-15 at 16 32 39](https://user-images.githubusercontent.com/109915772/208078010-c5c932a4-34ff-4494-a467-96b94e05bd60.jpeg)
 
-![WhatsApp Image 2022-12-15 at 16 31 57][(https://user-images.githubusercontent.com/115649575/208114745-4c7accf0-550d-484d-9334-6999a35dbbe1.png)
+![image](https://user-images.githubusercontent.com/115649575/208114745-4c7accf0-550d-484d-9334-6999a35dbbe1.png)
 
 The laboratory conducts the following tests:
 
