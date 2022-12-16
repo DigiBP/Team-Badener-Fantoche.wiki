@@ -2,17 +2,17 @@
 Kui Hong Lim (Charlene) , Nino Bachmann, Paul Tanner, Sergio Guarino     
 ### 
 ### Introduction
-Badener-Fantoche lab specialises in rapid analysis of pregnancy and blood test. Equipped with state-of-the-art laboratory equipment, Badener-Fantoche offers the fastest, cleanest, and friendliest testing lab.
+Badener-Fantoche lab specializes in rapid analysis of pregnancy and blood test. Equipped with state-of-the-art laboratory equipment, Badener-Fantoche offers the fastest, cleanest, and friendliest testing lab.
 
-### The Business Process diagram of ***"Badener-Fantoche Lab"*** before digitalisation:
+### The Business Process diagram of ***"Badener-Fantoche Lab"*** before digitalization:
 
 ![Manual_Process_Full](https://user-images.githubusercontent.com/109915772/208058331-02de77e9-5c51-427a-a4d0-ea700379bed9.jpg)
 
 | **Scenario** |
 |:-----------------------------------------------------------------------------------------------------------------------------------------------------:|
-| When a sample is being received, the admin will first register the sample, annotate it before record the sample information into the system. Subsequently, the sample analysis procedure is being assigned to a lab researcher who will first run the examination, then check and compile the result before sending it to the physician. The physician will then validate the test result. If the result is validated, patient will be consulted, else, a request of repeat examination will be made. A report will be sent for insurance claim. If the claim is approved, an invoice will be issued to the payers from the accountant, else the patient will be informed via traditional method and channels (i.e. paperwork) to make the payment. When the payment is received, the patient file and its report will be stored and archived. |
+| When a sample is received, the admin will first register the sample, annotate it before record the sample information into the system. Subsequently, the sample analysis procedure is being assigned to a lab researcher who will first run the examination, then check and compile the result before sending it to the physician. The physician will then validate the test result. If the result is validated, patient will be consulted, else, a request of repeat examination will be made. A report will be sent for insurance claim. If the claim is approved, an invoice will be issued to the payers from the accountant, else the patient will be informed via traditional method and channels (i.e. paperwork) to make the payment. When the payment is received, the patient file and its report will be stored and archived. |
 
-| **Process Role** | **Tasklist** |
+| **Process Role** | **Task-list** |
 |:------------:|:--------:|
 | Admin     | register, annotate, and record sample; send report, and inform patient about payment |
 | Lab researcher | run, examination, check, and compile result |
@@ -25,28 +25,28 @@ Badener-Fantoche lab specialises in rapid analysis of pregnancy and blood test. 
 * Time consuming manual task
 
 ***
-**Our goals to digitalise the business process of Badener-Fantoche lab**: 
+**Our goals to digitalize the business process of Badener-Fantoche lab**: 
 * Reduce costs ​
 * Increase efficiency​
 * Increase reliability​
 
-**Steps taken to achieve digitalised business process**:​ 
+**Steps taken to achieve a digitalized business process**:​ 
 1. Digitalization of sample registration process​
 2. Automation of invoicing process​
 3. Automation of result reporting process​
 4. Aiding in the manual diagnostic process with decision table​
 5. Streamlining and creating a digital collaborative workflow system from beginning to end​
 
-### Digitalisation Steps:
+### Digitalization Steps:
 
 The customer fills in a patient's information on the blood sample registration on our [Badener-Fantoche website](https://sites.google.com/view/team-badener-fantoche/home). 
 
 The process starts with a **Blood Sample Registration** order being received.
 ![Web capture_15-12-2022_14549_docs google com](https://user-images.githubusercontent.com/109915772/207886788-65e72a8a-9592-4920-b425-69a405df339e.jpeg)
 
-Our website was built using [Google Sites](https://sites.google.com/), **Google Sheets** was integrated into the website. 
+Our website was built using [Google Sites](https://sites.google.com/), **Google Sheets** form was integrated into the website. 
 
-With **Make** (formerly Integromat),  **Blood Sample Registration** (in **Google Sheets** form) will trigger the **Start** event in our process model on Camunda bpmn. Information provided on **Blood Sample Registration** are saved on **Google sheets**. Each registration form generates its own UID (Unique Identifier) during the submission. When a submission is made, **Make** will activate the **REST-API post-request** to Camunda to start the process. Simultaneously, the selected test (i.e., Pregnancy test) and the UID (_which will appear as Business-Key on Camunda Cockpit_) will be sent to Camunda.
+With **Make** (formerly Integromat),  **Blood Sample Registration** (**Google Sheets** form) will trigger the **Start** event in our process model on Camunda bpmn. Information provided on **Blood Sample Registration** are saved on **Google sheets**. Each registration form generates its own UID (Unique Identifier) during the submission. When a submission is made, **Make** will activate the **REST-API post-request** to Camunda to start the process. Simultaneously, the selected test (i.e., Pregnancy test) and the UID (_which will appear as Business-Key on Camunda Cockpit_) will be sent to Camunda.
 
 ![WhatsApp Image 2022-12-15 at 16 32 39](https://user-images.githubusercontent.com/109915772/208078010-c5c932a4-34ff-4494-a467-96b94e05bd60.jpeg)
 
@@ -57,38 +57,38 @@ The laboratory conducts the following tests:
 | 1.     | Pregnancy Test          |
 | 2.     | Blood Type Test         | 
 
-A **Lab Sheets** that was created on **Google Sheets** records all the registration automatically each time a form is submitted, as below:
+A **Lab Sheets** created on **Google Sheets** records all the registration automatically each time a form is submitted, as below:
 ![image](https://user-images.githubusercontent.com/109915772/208159427-484bae9b-38dd-4568-9366-5a687a27959b.png)
 
-### Digitalised Business process diagram of ***"Badener-Fantoche Lab"*** :
+### Digitalized Business process diagram of ***"Badener-Fantoche Lab"*** :
 
 ![image](https://user-images.githubusercontent.com/115649575/208109348-c96898f3-0ec4-41ec-8301-d28dcee5792b.png)
 
-The lab researcher who receives the order (**Blood Sample Registration**) from the customer will check and approve the order. If the order is incomplete, the lab researcher will reject the order, and the customer will be informed automatically over email. 
+The lab researcher checks and approves the order (**Blood Sample Registration**) he/she received from the customer. If the order is incomplete, the lab researcher will reject the order, and the customer will be informed automatically over email. 
 
 ![image](https://user-images.githubusercontent.com/115649575/208114745-4c7accf0-550d-484d-9334-6999a35dbbe1.png)
-The lab researcher rejects any incomplete order. A token will proceed to service task "Cancel Order" for each rejection, this triggers the **Webhooks**. With the UID (Business-Key), Camunda will be able to trace back to the correct column in order on **Google Sheet** to identify the right customer's contact to inform.  Process instance is deleted on Camunda using REST-API (Delete)
+The lab researcher rejects any incomplete order. A token will move to service task "Cancel Order" for each rejection, which triggers the **Webhooks**. With the UID (Business-Key), Camunda will be able to trace back to the correct column on **Lab Sheets** to identify the right customer's contact for mailing.  Process instance is deleted on Camunda using REST-API (Delete).
 
 ![image](https://user-images.githubusercontent.com/109915772/208090538-73fd1997-7c50-4f2f-8a18-0659b8ddf581.png)
 
-In case the order is complete, Lab researcher proceeds to analyse the sample and make diagnosis interpretation based on the test result. 
-DMN Table
+If the order is complete, Lab researcher proceeds to analyze the sample and make diagnosis interpretation based on the test result. 
+![image](https://user-images.githubusercontent.com/109915772/208168491-9905e90b-d9db-4e7c-beb4-253d1fb2eb48.png)
 
 All test results must be validated by a physician. The physician will request a re-examination from the lab team if the he/she feels that the analysis is invalid. There is a limit of 2 re-examinations request and if the physician is still not satisfied, the customer will be informed that more samples are required. This is done automatically over **Make** using the same principals as described above **order incomplete** scenario.
 ![image](https://user-images.githubusercontent.com/109915772/208092336-2f7461c3-b2ca-4af3-bcb3-7eef1a85968a.png)
 
-The diagnostic interpretation that has been validated by the physician shall proceed to the next process. An analysis report shall be generated with the invoice generated automatically from the price list. 
-placeholder (pricing dmn)
+The diagnostic interpretation that has been validated by the physician shall proceed to the next process. An analysis report shall be generated with the invoice generated automatically from the price list shown below. 
+_DMN Price_
+
 
 ![image](https://user-images.githubusercontent.com/109915772/208097994-aea3ead5-f912-4e0c-903b-c1b7ac738e54.png)
 
 Both the report and invoice will be sent to the customer using **Make**.
 ![image](https://user-images.githubusercontent.com/115649575/208117023-d4ca6299-b3d2-40ff-ab3b-a34444ab64c3.png)
 
-On the backend, the process is triggered by Camunda over **Webhooks**. During this step, Camunda also sends the **Business-Key** and **process-instance-id** to **Make**. The Business-Key is then used to make a **REST-API (Post)** request to Camunda to ask for the test results and the price from the price list. Both test result (also known as **Report**) and the price (**invoice**) will be issued together to inform the customer.
+On the backend, the process is triggered by Camunda over **Webhooks**. During this step, Camunda sends the **Business-Key** and **process-instance-id** to **Make**. The Business-Key is then used to make a **REST-API (Post)** request to Camunda to ask for the test results and the price from the price list. Both test result (also known as **Report**) and the price (**invoice**) will be issued together to the customer.
+
 ![image](![Lab Test Result](https://user-images.githubusercontent.com/109915772/208130326-7cdb5797-b39b-40b8-a059-7a69fb016b2e.png)
-
-
 
 
 _(Should align with what Sergio's will put in BPMN)_
