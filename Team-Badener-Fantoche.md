@@ -17,7 +17,7 @@ Badener-Fantoche lab specialises in rapid analysis of pregnancy and blood test. 
 | Admin     | register, annotate, and record sample; send report, and inform patient about payment |
 | Lab researcher | run, examination, check, and compile result |
 | Physician | validate the test result and consult patient  |
-| Accounting | run calculation to prepare the invoice |
+| Accountant | run calculation to prepare the invoice |
 
 **Challenges of the manual business process**
 * Human error due to manual processes​
@@ -97,7 +97,7 @@ _(Should align with what Sergio's will put in BPMN)_
 | Engineer     | Engineer   | READ, START |
 | Lab researcher | Initiator | READ, START |
 | Physician | Physician | READ  |
-| Accounting | Accounting | READ |
+| Accountant | Accounting | READ |
 | Customer | Customer   | READ  |
 
 **Outcomes​**
