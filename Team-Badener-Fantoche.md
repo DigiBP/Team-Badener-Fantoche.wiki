@@ -66,7 +66,7 @@ The laboratory conducts the following tests:
 
 ### Digitalised Business process diagram of ***"Badener-Fantoche Lab"*** :
 
-![image](https://user-images.githubusercontent.com/109915772/208095967-9826c25e-0304-482b-ab40-80008782ac5f.png)
+![image](https://user-images.githubusercontent.com/115649575/208109348-c96898f3-0ec4-41ec-8301-d28dcee5792b.png)
 
 The lab researcher who receives the order (blood sample registration form) from the customer will check and approve the order. If the order is incomplete, the lab researcher will reject the order and the costumer is autmaticly infromed over email. 
 
