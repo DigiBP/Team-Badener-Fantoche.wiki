@@ -79,7 +79,7 @@ DMN Table
 Test result will then be validated by a physician. The physician will request a re-examination from the lab team if the he/she feels that the analysis is invalid. There is a limit of 2 re-examinations request and if the physician is still not satisfied, the customer will be informed that more samples are required. 
 ![image](https://user-images.githubusercontent.com/109915772/208092336-2f7461c3-b2ca-4af3-bcb3-7eef1a85968a.png)
 
-The diagnostic interpretation that has been validated by the physician shall proceed to the next process. An analysis report shall be generated simultaneously with the invoice generated automatically from the price list. 
+The diagnostic interpretation that has been validated by the physician shall proceed to the next process. An analysis report shall be generated with the invoice generated automatically from the price list. 
 placeholder (pricing dmn)
 
 ![image](https://user-images.githubusercontent.com/109915772/208097994-aea3ead5-f912-4e0c-903b-c1b7ac738e54.png)
