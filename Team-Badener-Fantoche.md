@@ -48,7 +48,7 @@ Our website was built using [Google Sites](https://sites.google.com/), **Google 
 
 With Make (formerly Integromat),  **Blood Sample Registration** (in **Google Sheets** form) will trigger the start event in our process modelled in Camunda. The answers of the Registration Form are safed into a google sheets where there is also an UID generated for each new submission. The Make scenario watches the rows of the excel sheets and triggers an REST-API post-request to camunda to start the process. Simultanoulsy the test to be perfomred and the UID (as business-key, to be able to identify the order) will be sent as content to camuda over the post-request.
 
-(Placeholder) Automated Mailing content
+
 
 ![WhatsApp Image 2022-12-15 at 16 32 39](https://user-images.githubusercontent.com/109915772/208078010-c5c932a4-34ff-4494-a467-96b94e05bd60.jpeg)
 
@@ -68,7 +68,7 @@ The laboratory conducts the following tests:
 
 ![image](https://user-images.githubusercontent.com/109915772/208095967-9826c25e-0304-482b-ab40-80008782ac5f.png)
 
-The lab researcher who receives the order (blood sample registration form) from the customer will check and approve the order. If the order is incomplete, the lab researcher will reject the order and inform the customer. 
+The lab researcher who receives the order (blood sample registration form) from the customer will check and approve the order. If the order is incomplete, the lab researcher will reject the order and the costumer is autmaticly infromed over email 
 ![image](https://user-images.githubusercontent.com/109915772/208090538-73fd1997-7c50-4f2f-8a18-0659b8ddf581.png)
 
 Lab researcher then proceed to analyse the sample and make diagnosis interpretation based on the test result. 
