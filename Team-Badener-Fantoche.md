@@ -1,29 +1,89 @@
-# Team-Badener-Fantoche
+# Team-Badener-Fantoche 
 Kui Hong Lim (Charlene) , Nino Bachmann, Paul Tanner, Sergio Guarino     
+### 
+### Introduction
+Badener-Fantoche lab specialises in rapid analysis of pregnancy and blood test. Equipped with state-of-the-art laboratory equipment, Badener-Fantoche offers the fastest, cleanest, and friendliest testing lab.
 
-### Clinical Laboratories Business Process
+### The Business Process diagram of ***"Badener-Fantoche Lab"*** before digitalisation:
 
-Business process diagram :
+![Manual_Process_Full](https://user-images.githubusercontent.com/109915772/208058331-02de77e9-5c51-427a-a4d0-ea700379bed9.jpg)
 
-(Placeholder)![image](https://user-images.githubusercontent.com/109915772/207872285-d4d6f101-d280-4f05-80ea-e9320fe82494.png)
+| **Scenario** |
+|:-----------------------------------------------------------------------------------------------------------------------------------------------------:|
+| When a sample is being received, the admin will first register the sample, annotate it before record the sample information into the system. Subsequently, the sample analysis procedure is being assigned to a lab researcher who will first run the examination, then check and compile the result before sending it to the physician. The physician will then validate the test result. If the result is validated, patient will be consulted, else, a request of repeat examination will be made. A report will be sent for insurance claim. If the claim is approved, an invoice will be issued to the payers from the accountant, else the patient will be informed to make the payment. When payment is received, the patient file with report will be closed, stored, and archived. |
 
-### Clinical Laboratories Business Process
+| **Process Role** | **Tasklist** |
+|:------------:|:--------:|
+| Admin     | register, annotate, and record sample; send report, and inform patient about payment |
+| Lab researcher | run, examination, check, and compile result |
+| Physician | validate the test result and consult patient  |
+| Accounting | run calculation to prepare the invoice |
+
+**Challenges of the manual business process**
+* Human error due to manual processes​
+* Reliance on analog system for workflow purposes​
+* Time consuming manual task
+
+***
+**Our goals to digitalise the business process of Badener-Fantoche lab**: 
+* Reduce costs ​
+* Increase efficiency​
+* Increase reliability​
+
+**Steps taken to achieve digitalised business process**:​ 
+1. Digitalization of sample registration process​
+2. Automation of invoicing process​
+3. Automation of result reporting process​
+4. Aiding in the manual diagnostic process with decision table​
+5. Streamlining and creating a digital collaborative workflow system from beginning to end​
+
+### Digitalisation Steps:
+
 The customer fills in a patient's information on the blood sample registration on our [Badener-Fantoche website](https://sites.google.com/view/team-badener-fantoche/home). 
 
 The process starts with a **Blood Sample Registration** order being received.
 ![Web capture_15-12-2022_14549_docs google com](https://user-images.githubusercontent.com/109915772/207886788-65e72a8a-9592-4920-b425-69a405df339e.jpeg)
 
-The Inte
+Our website was built using [Google Sites](https://sites.google.com/), **Google Sheets** was integrated into the website. 
+
+With Make (formerly Integromat),  **Blood Sample Registration** (in **Google Sheets** form) will trigger the start event in our process modelled in Camunda. (to be edit by Nino) An automated mailing will be sent to sender as confirmation (to be edit by Nino) simultaneously.
+
+(Placeholder) Automated Mailing content
+
+![WhatsApp Image 2022-12-15 at 16 32 39](https://user-images.githubusercontent.com/109915772/208078010-c5c932a4-34ff-4494-a467-96b94e05bd60.jpeg)
+
+![WhatsApp Image 2022-12-15 at 16 31 57](https://user-images.githubusercontent.com/109915772/208078109-be2eb01a-67de-4970-b58c-7b4a250ebcd8.jpeg)
+
 The laboratory conducts the following tests:
 
 | Number | Test Type               |
 |:------:|:-----------------------:|
 | 1.     | Pregnancy Test          |
-| 2.     | STD Test                |
-| 3.     | Blood Type Test         |
-| 4.     | White Blood Cell Count  | 
+| 2.     | Blood Type Test         | 
 
-The admin will check and approve the order requests before processing the request to examination. The lab researchers will then run the lab analysis on the sample. The examination results in a diagnostic interpretation which needs to be validated by a physician. The physician will request a rexamination from the lab team if the he/she feels that the analysis is invalid. There is a limit of 3 rexaminations request and if the physician is still not satisfied, the customer will be informed that more samples are required. The diagnostic interpretation that has been validated by the physician shall proceed to the next process. An analysis report shall be generated in parallel with the invoice generated automatically from the price list. The report and invoice will be sent to the customer. All samples and financial data will be stored securely in the lab CRM data storage.  
+"Google Sheets" named **Lab Sheets** records all the registration automatically each time a form is submitted, as below:
+![image](https://user-images.githubusercontent.com/109915772/208085812-f2e0a6dc-bd3d-4f1f-987e-655b6585c585.png)
+
+### Digitalised Business process diagram of ***"Badener-Fantoche Lab"*** :
+
+![image](https://user-images.githubusercontent.com/109915772/208095967-9826c25e-0304-482b-ab40-80008782ac5f.png)
+
+The lab researcher who receives the order (blood sample registration form) from the customer will check and approve the order received. If the order is incomplete, the lab researcher will reject the order and inform the customer. Lab researcher then proceed to analyse the sample and make diagnosis interpretation based on the test result. 
+![image](https://user-images.githubusercontent.com/109915772/208090538-73fd1997-7c50-4f2f-8a18-0659b8ddf581.png)
+
+DMN Table
+
+Test result will then be validated by a physician. The physician will request a re-examination from the lab team if the he/she feels that the analysis is invalid. There is a limit of 2 re-examinations request and if the physician is still not satisfied, the customer will be informed that more samples are required. 
+![image](https://user-images.githubusercontent.com/109915772/208092336-2f7461c3-b2ca-4af3-bcb3-7eef1a85968a.png)
+
+The diagnostic interpretation that has been validated by the physician shall proceed to the next process. An analysis report shall be generated in parallel with the invoice generated automatically from the price list. 
+placeholder (pricing dmn)
+
+Both the report and invoice will be sent to the customer. 
+placeholder (auto-generated invoice)
+
+All samples and financial data will be stored securely in the lab CRM data storage.
+placeholder (rest of the process)
 
 | Process Role | Group Type | Tasklist |
 |:------------:|:----------:|:--------:|
@@ -33,6 +93,22 @@ The admin will check and approve the order requests before processing the reques
 | Accounting | Accounting | READ |
 | Customer | Customer   | READ  |
 
+**Outcomes​**
+* Reduction in employee count through automation of admin tasks​
+* Creation of digital workflow system with Camunda, Make and Google​
+* Automation of key tasks: Registration, invoicing, and report generation​
+* Digitalization of reports and invoices​
+* Streamlined digital workflow system​
+
+​**Benefits**​
+* Reduction in overhead costs​
+* Faster workflow and business process​
+* Reduction in human error​
+* Improved reliability with less reliance on analog systems
+
+**Next Steps**
+
+comments by professors:
 before digitalisation and after digitalisation
 scenario 
 future steps
