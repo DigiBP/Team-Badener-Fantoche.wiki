@@ -46,7 +46,7 @@ The process starts with a **Blood Sample Registration** order being received.
 
 Our website was built using [Google Sites](https://sites.google.com/), **Google Sheets** was integrated into the website. 
 
-With Make (formerly Integromat),  **Blood Sample Registration** (in **Google Sheets** form) will trigger the start event in our process modelled in Camunda. The answers of the Registration Form are safed into a google sheets where there is also an UID generated for each new submission. The Make scenario watches the rows of the excel sheets and triggers an REST-API post-request to camunda to start the process. Simultanoulsy the test to be berfomred and the UID (as business-key, to be able to identify the order) will be sent as content to camuda over the post-request.
+With Make (formerly Integromat),  **Blood Sample Registration** (in **Google Sheets** form) will trigger the start event in our process modelled in Camunda. The answers of the Registration Form are safed into a google sheets where there is also an UID generated for each new submission. The Make scenario watches the rows of the excel sheets and triggers an REST-API post-request to camunda to start the process. Simultanoulsy the test to be perfomred and the UID (as business-key, to be able to identify the order) will be sent as content to camuda over the post-request.
 
 (Placeholder) Automated Mailing content
 
