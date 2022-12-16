@@ -68,7 +68,9 @@ The laboratory conducts the following tests:
 
 ![image](https://user-images.githubusercontent.com/109915772/208095967-9826c25e-0304-482b-ab40-80008782ac5f.png)
 
-The lab researcher who receives the order (blood sample registration form) from the customer will check and approve the order. If the order is incomplete, the lab researcher will reject the order and the costumer is autmaticly infromed over email 
+The lab researcher who receives the order (blood sample registration form) from the customer will check and approve the order. If the order is incomplete, the lab researcher will reject the order and the costumer is autmaticly infromed over email. 
+![image](https://github.com/DigiBP/Team-Badener-Fantoche/issues/3#issue-1500152828)
+
 ![image](https://user-images.githubusercontent.com/109915772/208090538-73fd1997-7c50-4f2f-8a18-0659b8ddf581.png)
 
 Lab researcher then proceed to analyse the sample and make diagnosis interpretation based on the test result. 
