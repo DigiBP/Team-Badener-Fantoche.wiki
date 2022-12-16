@@ -52,8 +52,6 @@ With Make (formerly Integromat),  **Blood Sample Registration** (in **Google She
 
 ![WhatsApp Image 2022-12-15 at 16 32 39](https://user-images.githubusercontent.com/109915772/208078010-c5c932a4-34ff-4494-a467-96b94e05bd60.jpeg)
 
-![image](https://user-images.githubusercontent.com/115649575/208117023-d4ca6299-b3d2-40ff-ab3b-a34444ab64c3.png)
-
 The laboratory conducts the following tests:
 
 | Number | Test Type               |
@@ -86,7 +84,9 @@ placeholder (pricing dmn)
 
 ![image](https://user-images.githubusercontent.com/109915772/208097994-aea3ead5-f912-4e0c-903b-c1b7ac738e54.png)
 
-Both the report and invoice will be sent to the customer. 
+Both the report and invoice will be sent to the customer using make.
+![image](https://user-images.githubusercontent.com/115649575/208117023-d4ca6299-b3d2-40ff-ab3b-a34444ab64c3.png)
+The scenario is triggerd by camunda over a webhook. During this step, Camunda also sends the business-key and process-instance-id to make. The bussiness key is then used to make a REST-API (post) request to camunda to ask for the results of the diagnosis and the price of the job. This information is then together with the infos gathered from the form response used to inform the costumer.
 placeholder (auto-generated invoice)
 
 
