@@ -67,7 +67,7 @@ A **Lab Sheets** that was created on **Google Sheets** records all the registrat
 The lab researcher who receives the order (**Blood Sample Registration**) from the customer will check and approve the order. If the order is incomplete, the lab researcher will reject the order, and the customer will be informed automatically over email. 
 
 ![image](https://user-images.githubusercontent.com/115649575/208114745-4c7accf0-550d-484d-9334-6999a35dbbe1.png)
-The lab research rejects any incomplete order, a token will shift to service task "Cancel Order" for each rejection, this triggers the **Webhooks**. With the UID (Business-Key), Camunda will be able to trace back to the correct column in order on **Google Sheet** to identify the right customer's contact to inform.  Process instance is deleted on Camunda using REST-API (Delete)
+The lab researcher rejects any incomplete order. A token will proceed to service task "Cancel Order" for each rejection, this triggers the **Webhooks**. With the UID (Business-Key), Camunda will be able to trace back to the correct column in order on **Google Sheet** to identify the right customer's contact to inform.  Process instance is deleted on Camunda using REST-API (Delete)
 
 ![image](https://user-images.githubusercontent.com/109915772/208090538-73fd1997-7c50-4f2f-8a18-0659b8ddf581.png)
 
@@ -114,6 +114,7 @@ _(Should align with what Sergio's will put in BPMN)_
 * Improved reliability with less reliance on analog systems
 
 **Future**
+
 For future, we would like to include bar code scanning to further digitalise the process and enhance process efficiency.
 
 
