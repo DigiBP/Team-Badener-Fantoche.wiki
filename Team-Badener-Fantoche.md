@@ -46,7 +46,7 @@ The process starts with a **Blood Sample Registration** order being received.
 
 Our website was built using [Google Sites](https://sites.google.com/), **Google Sheets** was integrated into the website. 
 
-With Make (formerly Integromat),  **Blood Sample Registration** (in **Google Sheets** form) will trigger the start event in our process modelled in Camunda. (to be edit by Nino) An automated mailing will be sent to sender as confirmation (to be edit by Nino) simultaneously.
+With Make (formerly Integromat),  **Blood Sample Registration** (in **Google Sheets** form) will trigger the start event in our process modelled in Camunda. (to be reviewed by Nino) An automated mailing will be sent to sender as confirmation (to be reviewed by Nino) simultaneously.
 
 (Placeholder) Automated Mailing content
 
@@ -68,23 +68,26 @@ The laboratory conducts the following tests:
 
 ![image](https://user-images.githubusercontent.com/109915772/208095967-9826c25e-0304-482b-ab40-80008782ac5f.png)
 
-The lab researcher who receives the order (blood sample registration form) from the customer will check and approve the order received. If the order is incomplete, the lab researcher will reject the order and inform the customer. Lab researcher then proceed to analyse the sample and make diagnosis interpretation based on the test result. 
+The lab researcher who receives the order (blood sample registration form) from the customer will check and approve the order. If the order is incomplete, the lab researcher will reject the order and inform the customer. 
 ![image](https://user-images.githubusercontent.com/109915772/208090538-73fd1997-7c50-4f2f-8a18-0659b8ddf581.png)
 
+Lab researcher then proceed to analyse the sample and make diagnosis interpretation based on the test result. 
 DMN Table
 
 Test result will then be validated by a physician. The physician will request a re-examination from the lab team if the he/she feels that the analysis is invalid. There is a limit of 2 re-examinations request and if the physician is still not satisfied, the customer will be informed that more samples are required. 
 ![image](https://user-images.githubusercontent.com/109915772/208092336-2f7461c3-b2ca-4af3-bcb3-7eef1a85968a.png)
 
-The diagnostic interpretation that has been validated by the physician shall proceed to the next process. An analysis report shall be generated in parallel with the invoice generated automatically from the price list. 
+The diagnostic interpretation that has been validated by the physician shall proceed to the next process. An analysis report shall be generated simultaneously with the invoice generated automatically from the price list. 
 placeholder (pricing dmn)
+
+![image](https://user-images.githubusercontent.com/109915772/208097994-aea3ead5-f912-4e0c-903b-c1b7ac738e54.png)
 
 Both the report and invoice will be sent to the customer. 
 placeholder (auto-generated invoice)
 
-All samples and financial data will be stored securely in the lab CRM data storage.
-placeholder (rest of the process)
 
+
+_(Should align with what Sergio's will put in BPMN)_
 | Process Role | Group Type | Tasklist |
 |:------------:|:----------:|:--------:|
 | Engineer     | Engineer   | READ, START |
