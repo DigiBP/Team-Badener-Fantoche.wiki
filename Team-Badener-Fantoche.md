@@ -100,6 +100,8 @@ _(Should align with what Sergio's will put in BPMN)_
 | Accountant | Accounting | READ |
 | Customer | Customer   | READ  |
 
+***
+
 **Outcomes​**
 * Reduction in employee count through automation of admin tasks​
 * Creation of digital workflow system with Camunda, Make and Google​
