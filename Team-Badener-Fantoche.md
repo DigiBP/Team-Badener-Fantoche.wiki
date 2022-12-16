@@ -71,14 +71,14 @@ The laboratory conducts the following tests:
 The lab researcher who receives the order (blood sample registration form) from the customer will check and approve the order. If the order is incomplete, the lab researcher will reject the order and the costumer is autmaticly infromed over email. 
 
 ![image](https://user-images.githubusercontent.com/115649575/208114745-4c7accf0-550d-484d-9334-6999a35dbbe1.png)
-The secenarion is trigged  if the order is not complete (the token is on the service task "Cancel Order"). Witch will triger a webhock. When the webhock is triggerd Camunda also sends the bussiness key of the process instance to make, witch then can be used to identifiy the correct column (ordr) in the excel sheet and therefore inform the right costumer.
+The secenarion is trigged  if the order is not complete (the token is on the service task "Cancel Order"). Witch will triger a webhock. When the webhock is triggerd Camunda also sends the bussiness key of the process instance to make, witch then can be used to identifiy the correct column (order) in the excel sheet and therefore inform the right costumer. At the end the process instance is deletet in camunda unsing a REST-API (Delete)
 
 ![image](https://user-images.githubusercontent.com/109915772/208090538-73fd1997-7c50-4f2f-8a18-0659b8ddf581.png)
 
-Lab researcher then proceed to analyse the sample and make diagnosis interpretation based on the test result. 
+In case the order is complete, Lab researcher then proceed to analyse the sample and make diagnosis interpretation based on the test result. 
 DMN Table
 
-Test result will then be validated by a physician. The physician will request a re-examination from the lab team if the he/she feels that the analysis is invalid. There is a limit of 2 re-examinations request and if the physician is still not satisfied, the customer will be informed that more samples are required. 
+Test result will then be validated by a physician. The physician will request a re-examination from the lab team if the he/she feels that the analysis is invalid. There is a limit of 2 re-examinations request and if the physician is still not satisfied, the customer will be informed that more samples are required. This is done autmatically over make using the same pricipals as described in the "order not complet" step before.
 ![image](https://user-images.githubusercontent.com/109915772/208092336-2f7461c3-b2ca-4af3-bcb3-7eef1a85968a.png)
 
 The diagnostic interpretation that has been validated by the physician shall proceed to the next process. An analysis report shall be generated with the invoice generated automatically from the price list. 
