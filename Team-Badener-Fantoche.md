@@ -31,7 +31,7 @@ Badener-Fantoche lab specializes in rapid analysis of pregnancy and blood test. 
 
 | **Goal** | **Approach** |
 |:------------:|--------|
-| **Reduce costs** | ​Reducing common errors and number of times human work on manual tasks will bring cost efficiency |
+| **Reduce costs** | ​Reducing common errors and number of times human work on manual tasks will lead to cost efficiency |
 | **Increase efficiency** |​ Standardize and automate repetitive manual process flows (i.e. supporting process) to meet industry regulation and compliance |
 | **Increase reliability**​ | With standardized and automated process flow could increase customer's satisfaction, thus increase business reliability |
 
