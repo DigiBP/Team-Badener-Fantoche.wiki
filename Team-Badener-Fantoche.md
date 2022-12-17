@@ -65,7 +65,7 @@ The laboratory conducts the following tests:
 | 2.     | Blood Type Test         | 
 
 A **Lab Sheets** created on **Google Sheets** records all the registration automatically each time a form is submitted, as below:
-![image](https://user-images.githubusercontent.com/109915772/208159427-484bae9b-38dd-4568-9366-5a687a27959b.png)
+![image](https://user-images.githubusercontent.com/109915772/208249527-f79f32be-a113-4e1c-983c-8905cbd54ff5.png)
 
 ### Digitalized Business process diagram of ***"Badener-Fantoche Lab"*** :
 
