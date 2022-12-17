@@ -111,9 +111,10 @@ _(Should align with what Sergio's will put in BPMN)_
 | Lab researcher | Initiator | READ, START |
 | Physician | Physician | READ  |
 | Accountant | Accounting | READ |
-| Customer | Customer   | READ  |
+| Customer | Customer   | READ  |bu
 
 ***
+With digitalization, the entire process has been reduced greatly (approximately 50%), the admin personal receives technical training to move up the process value chain.   
 
 **Outcomes​**
 * Reduction in employee count through automation of administrative and repetitive tasks​
