@@ -69,16 +69,16 @@ A **Lab Sheets** created on **Google Sheets** records all the registration autom
 
 ### Digitalized Business process diagram of ***"Badener-Fantoche Lab"*** :
 
-![image](https://user-images.githubusercontent.com/115649575/208109348-c96898f3-0ec4-41ec-8301-d28dcee5792b.png)
+![1712_fullprocess](https://user-images.githubusercontent.com/109915772/208263799-07aa9aa4-084f-4acc-ad31-81f307633d4d.png)
 
-The lab researcher checks and approves the order (**Blood Sample Registration**) he/she has received from the customer. If the **order is incomplete**, the lab researcher will reject the order, and the customer will be informed automatically over email. 
+The accountant checks and approves the order (**Blood Sample Registration**) he/she has received from the customer. If the **order is incomplete**, the accountant will reject the order, and the customer will be informed automatically over email. 
 
 ![image](https://user-images.githubusercontent.com/115649575/208114745-4c7accf0-550d-484d-9334-6999a35dbbe1.png)
-The lab researcher rejects any incomplete order. A token will move to service task "Cancel Order" for each rejection, which will trigger the **Webhooks**. With the UID (Business-Key), Camunda will be able to trace back to the correct column on **Lab Sheets** to identify the right customer's contact for mailing. Process instance is deleted on Camunda using REST-API (Delete).
+The accountant rejects any incomplete order. A token will move to service task "Cancel Order" for each rejection, which will trigger the **Webhooks**. With the UID (Business-Key), Camunda will be able to trace back to the correct column on **Lab Sheets** to identify the right customer's contact for mailing. Process instance is deleted on Camunda using REST-API (Delete).
 
 ![image](https://user-images.githubusercontent.com/109915772/208090538-73fd1997-7c50-4f2f-8a18-0659b8ddf581.png)
 
-If the order is complete, Lab researcher proceeds to analyze the sample and make diagnosis interpretation based on the test result. The lab researcher will fill in the result before sending it to the physician.
+If the order is complete, the lab researcher proceeds to analyze the sample and make diagnosis interpretation based on the test result. The lab researcher will fill in the result before sending it to the physician.
 
 | Number | Test Type               | Antigen Type | Rh Protein | hCG level | diagnosis |  
 |:------:|:-----------------------:|:------------:|:---------:|:---------:|:-----:| 
