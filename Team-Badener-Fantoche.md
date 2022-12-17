@@ -32,7 +32,7 @@ Badener-Fantoche lab specializes in rapid analysis of pregnancy and blood test. 
 | **Goal** | **Approach** |
 |:------------:|--------|
 | **Reduce costs** | ​Reducing common errors and number of times human work on manual tasks will lead to cost efficiency |
-| **Increase efficiency** |​ Standardize and automate repetitive manual process flows (i.e. supporting process) to meet industry regulation and compliance |
+| **Increase efficiency** |​ Standardize and automate repetitive manual tasks (i.e. supporting process) to meet industry regulation and compliance |
 | **Increase reliability**​ | With standardized and automated process flow could increase customer's satisfaction, thus increase business reliability |
 
 **Steps taken to achieve a digitalized business process**:​ 
@@ -44,7 +44,7 @@ Badener-Fantoche lab specializes in rapid analysis of pregnancy and blood test. 
 
 ### To-Be Process:
 
-During the digitalization process, the customer is defined as the healthcare providers (clinical / medical practices representatives) and payers (insurance providers)
+During the digitalization process, the customer is defined as the healthcare providers (clinical / medical practices representatives) and payers (insurance providers).
 
 The scenario begins when the customer fills in a patient's information on the **Blood Sample Registration** form that can be found on [Badener-Fantoche website](https://sites.google.com/view/team-badener-fantoche/home). 
 
@@ -71,14 +71,21 @@ A **Lab Sheets** created on **Google Sheets** records all the registration autom
 
 ![image](https://user-images.githubusercontent.com/115649575/208109348-c96898f3-0ec4-41ec-8301-d28dcee5792b.png)
 
-The lab researcher checks and approves the order (**Blood Sample Registration**) he/she received from the customer. If the **order is incomplete**, the lab researcher will reject the order, and the customer will be informed automatically over email. 
+The lab researcher checks and approves the order (**Blood Sample Registration**) he/she has received from the customer. If the **order is incomplete**, the lab researcher will reject the order, and the customer will be informed automatically over email. 
 
 ![image](https://user-images.githubusercontent.com/115649575/208114745-4c7accf0-550d-484d-9334-6999a35dbbe1.png)
 The lab researcher rejects any incomplete order. A token will move to service task "Cancel Order" for each rejection, which will trigger the **Webhooks**. With the UID (Business-Key), Camunda will be able to trace back to the correct column on **Lab Sheets** to identify the right customer's contact for mailing. Process instance is deleted on Camunda using REST-API (Delete).
 
 ![image](https://user-images.githubusercontent.com/109915772/208090538-73fd1997-7c50-4f2f-8a18-0659b8ddf581.png)
 
-If the order is complete, Lab researcher proceeds to analyze the sample and make diagnosis interpretation based on the test result. 
+If the order is complete, Lab researcher proceeds to analyze the sample and make diagnosis interpretation based on the test result. The lab researcher will fill in the result before sending it to the physician.
+
+| Number | Test Type               | Antigen Type | Rh Protein | hCG level | diagnosis |  
+|:------:|:-----------------------:|:------------:|:---------:|:---------:|:-----:| 
+| 1.     | Pregnancy Test          | - | - | "<5", "[5..25]", ">25" | "pregnant", "not pregnant", "invalid" | - | 
+| 2.     | Blood Type Test         | "A", "B", "AB", "None" | "Yes", "No" | - | "A positive", "A negative", "B positive", "O positive", "O negative", "AB positive", "AB negative", "invalid" |
+
+
 ![image](https://user-images.githubusercontent.com/109915772/208168491-9905e90b-d9db-4e7c-beb4-253d1fb2eb48.png)
 
 All test results must be validated by a physician. The physician will request a re-examination from the lab team if the he/she feels that the analysis is invalid. Here, an intermediate **Conditional Boundary Event** was built to check if the application was changed (for this process we set the counter to 2), then the corresponding user task will be interrupted: There is a limit of 2 re-examinations request and if the test result is still not validate, the customer will be informed that more samples are required. This is done automatically over **Make** using the same principals as described above **order is incomplete**.
