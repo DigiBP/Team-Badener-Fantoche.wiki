@@ -9,7 +9,7 @@ Badener-Fantoche lab specializes in rapid analysis of pregnancy and blood test. 
 ![Manual_Process_Full](https://user-images.githubusercontent.com/109915772/208058331-02de77e9-5c51-427a-a4d0-ea700379bed9.jpg)
 
 | **Scenario** |
-|:-----------------------------------------------------------------------------------------------------------------------------------------------------:|
+| ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | When a sample is received, the admin will first register the sample, annotate it before record the sample information into the system. Subsequently, the sample analysis procedure is being assigned to a lab researcher who will first run the examination, then check and compile the result before sending it to the physician. The physician will later validate the test result. If the result is validated, patient will be consulted, else, a request of repeat examination will be made. Towards the end of the process, a report will be sent for insurance claim. If the claim is approved, an invoice will be issued to the payers from the accountant, else the patient will be informed via traditional method and channels (i.e. paperwork) to make the payment. When the payment is received, the patient file and its report will be stored and archived. |
 
 | **Process Role** | **Task-list** |
@@ -19,7 +19,7 @@ Badener-Fantoche lab specializes in rapid analysis of pregnancy and blood test. 
 | Physician | validate the test result and consult patient  |
 | Accountant | run calculation to prepare the invoice |
 
-| **Challenges of the manual business process** | Impact |
+| **Challenges of the manual business process** | **Impact** |
 |:------------:|:----------:|:--------:|
 | * Human error due to manual processes​ | lack of SOP which do not meet the Laboratory Audit |
 | * Reliance on analog system for workflow purposes​ | system is obsolete and inefficient |
@@ -27,11 +27,11 @@ Badener-Fantoche lab specializes in rapid analysis of pregnancy and blood test. 
 
 ***
 **Our goals to digitalize the business process of Badener-Fantoche lab**: 
-| **Goal** | **remarks** |
+| **Goal** | **Approach** |
 |:------------:|:--------:|
-|* Reduce costs | ​Reducing common errors and number of times human work on manual tasks will bring cost efficiency |
-|* Increase efficiency |​ The manual process flows that are repetitive can standardized and automated (i.e. supporting process) to meet industry regulation and compliance |
-|* Increase reliability​ | With standardized and automated process flow could increase customer's satisfaction, thus increase business reliability |
+| **Reduce costs** | ​Reducing common errors and number of times human work on manual tasks will bring cost efficiency |
+| **Increase efficiency** |​ Standardize and automate repetitive manual process flows (i.e. supporting process) to meet industry regulation and compliance |
+| **Increase reliability**​ | With standardized and automated process flow could increase customer's satisfaction, thus increase business reliability |
 
 **Steps taken to achieve a digitalized business process**:​ 
 1. Digitalization of sample registration process​
@@ -121,7 +121,7 @@ _(Should align with what Sergio's will put in BPMN)_
 
 **Future**
 
-For future, we would like to include bar code scanning to further digitalize the process and enhance process efficiency. Besides, we would like to use the data generated during the process to do extract and extrapolate information to perform different analytics (i.e., descriptive, predictive) that provides us with insights to make informed business decisions, ensure Audit-readiness, and improve customer's experiences.
+For future, we would like to include bar code scanning to further digitalize the process and enhance process efficiency. Besides, we will evaluate a suitable type of data warehouse model to store customer's and confidential patient's data. With the data generated during the process, we will be able to extract and extrapolate information to perform different analytics (i.e., descriptive, predictive) that provides us with insights to make informed business decisions, ensure Audit-readiness, and improve customer's experiences in a secure manner.
 
 
 
