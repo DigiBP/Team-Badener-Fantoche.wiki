@@ -17,7 +17,7 @@ Badener-Fantoche lab specializes in rapid analysis of pregnancy and blood test. 
 |:------------:|--------|
 | Admin     | Register, annotate, and record sample; send report, and inform patient about payment |
 | Lab technician | Run examination; check and compile result |
-| Physician | Validate test result and consult patient  |
+| Physician (internal) | Validate test result and consult patient  |
 | Accountant | Run calculation to prepare the invoice |
 | Customer (insurer) | Approved whether test report is claimable |
 | Customer (patient) | Patient who receives consultation |
@@ -132,7 +132,7 @@ On the backend, the process is triggered by Camunda over **Webhooks**. During th
 | Customer | Customer   | READ  |
 
 ***
-With digitalization, the entire business process has been greatly reduced, approximately 50% reduced from 18 steps to only 8 steps to complete a laboratory test. Good news is the admin personnel whose role is automated gets to receive further training to move up the process value chain.   
+With digitalization, the entire business process and its process owner invoved has been reduced, approximately 50% reduced from 18 steps to only 8 steps to complete a laboratory test. Good news is the admin personnel whose role is automated gets to receive further training to move up the process value chain.   
 
 **Outcomes​**
 * Reduction in employee count through automation of administrative and repetitive tasks​
