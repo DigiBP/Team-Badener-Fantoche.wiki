@@ -52,7 +52,7 @@ During the digitalization process, the customer is defined as the healthcare pro
 
 The scenario begins when the customer fills in a patient's information on the **Blood Sample Registration** form that can be found on [Badener-Fantoche website](https://sites.google.com/view/team-badener-fantoche/home). Our website was built using [Google Sites](https://sites.google.com/) and the **Google Sheets** form was integrated into the website. 
 
-The customer fills in all necessary information in the form and submit it: 
+The customer fills in all necessary information in the form and submit it:
 ![Web capture_15-12-2022_14549_docs google com](https://user-images.githubusercontent.com/109915772/207886788-65e72a8a-9592-4920-b425-69a405df339e.jpeg)
 
 Once submitted, **Blood Sample Registration** form makes a web request on **Make** (formerly Integromat) and triggers the **Start** event in our process model on Camunda bpmn. Information provided on **Blood Sample Registration** are automatically saved on **Google sheets**. Each registration form generates its own UID (Unique Identifier) during the submission. The selected test type (i.e., Pregnancy test) and the UID (which will appear as Business-Key on Camunda Cockpit) will be sent to Camunda.
@@ -77,46 +77,45 @@ The accountant checks and approves the order (**Blood Sample Registration**) he/
 
 The accountant rejects any incomplete order. A token will move to service task "Cancel Order" for each rejection, which will trigger the **Webhooks**. With the UID (Business-Key), Camunda will be able to trace back to the correct column on **Lab Sheets** to identify the right customer's contact for mailing. Process instance is deleted on Camunda using REST-API (Delete).
 
-An auto-generated email to inform the customer about an incomplete order:
+**_An auto-generated email to inform the customer about an incomplete order:_**
 ![WhatsApp Image 2022-12-18 at 16 28 02](https://user-images.githubusercontent.com/109915772/208306996-70a3cf2b-44ff-4d39-9ee1-8706740f9e35.jpeg)
 
 If the order is complete, the lab researcher proceeds to analyze the sample and make diagnosis interpretation based on the test result. 
 
-An approved order and its Business-Key
+**_An approved order and its Business-Key_**
 ![image](https://user-images.githubusercontent.com/109915772/208306003-19ed4275-a861-4341-b67c-b6eb39cc5b3c.png)
-
 
 ![image](https://user-images.githubusercontent.com/109915772/208306026-e5f2fe74-f164-47fb-a1f4-56f1b19ab24b.png)
 
 The lab researcher will fill in the result before sending it to the physician, an example is shown below for the selected "Blood test":
 ![image](https://user-images.githubusercontent.com/109915772/208306053-53e3beae-8d7a-4383-b1b5-0621b984011c.png)
 
-A table with test result for diagnosis purposes:
+**A table with test result for diagnosis purposes:**
 | Number | Test Type               | Antigen Type | Rh Protein | hCG level | diagnosis |  
 |:------:|:-----------------------:|:------------:|:---------:|:---------:|:-----:| 
 | 1.     | Pregnancy Test          | - | - | "<5", "[5..25]", ">25" | "pregnant", "not pregnant", "invalid" | - | 
 | 2.     | Blood Type Test         | "A", "B", "AB", "None" | "Yes", "No" | - | "A positive", "A negative", "B positive", "O positive", "O negative", "AB positive", "AB negative", "invalid" |
 
-On **Decision Making Table** test diagnosis appears as below:
+**On **Decision Making Table** test diagnosis appears as below:**
 ![image](https://user-images.githubusercontent.com/109915772/208168491-9905e90b-d9db-4e7c-beb4-253d1fb2eb48.png)
 
 All test results must be validated by a physician. The physician will request a re-examination from the lab team if the he/she feels that the analysis is invalid. Here, an intermediate **Conditional Boundary Event** was built to check if the validation status was changed (for this process we set the counter to 2), then the corresponding user task will be interrupted: There is a limit of 2 re-examinations request and if the test result is still not validated, the customer will be informed that more samples are required. This is done automatically over **Make** using the same principals as described above **order is incomplete**.
 
 ![image](https://user-images.githubusercontent.com/109915772/208306305-4b785f14-c4ca-439d-a36d-ce59eedb5e62.png)
 
-An auto-generated email to inform the customer about a test result that aren't approved and next step:
+_**An auto-generated email to inform the customer about a test result that aren't approved and next step:**_
 ![unvalidate test result](https://user-images.githubusercontent.com/109915772/208307076-2870d14c-a807-4809-9278-dc019fa42a03.jpeg)
 
 The diagnostic interpretation that has been validated by the physician shall proceed to the next process. An analysis report shall be generated with the invoice generated automatically based on the price list shown below. 
 
 ![image](https://user-images.githubusercontent.com/109915772/208097994-aea3ead5-f912-4e0c-903b-c1b7ac738e54.png)
 
-On **Decision Making Table** Price list for the different test:
+**On **Decision Making Table** Price list for the different test:**
 ![image](https://user-images.githubusercontent.com/109915772/208301416-3155acff-ab1d-47c7-b781-aed207621ec7.png)
 
 Both the report and invoice will be sent to the customer using **Make**.
 
-An auto-generated email to inform the customer about a test result and invoice payment:
+_**An auto-generated email to inform the customer about a test result and invoice payment:**_
 ![lab test result and price ](https://user-images.githubusercontent.com/109915772/208307187-a4afa95a-cef1-4c06-a7d3-312a3055eb0a.jpeg)
 
 On the backend, the process is triggered by Camunda over **Webhooks**. During this step, Camunda sends the **Business-Key** and **process-instance-id** to **Make**. The Business-Key is then used to make a **REST-API (Post)** request to Camunda to ask for the test results and the total sum payable from the **Price List**. Both test result (also known as **Report**) and the price (**invoice**) will be issued together to the customer.
@@ -124,7 +123,6 @@ On the backend, the process is triggered by Camunda over **Webhooks**. During th
 
 | Process Role | Group Type | Tasklist |
 |:------------:|:----------:|:--------:|
-| Engineer     | Engineer   | READ, START |
 | Lab technician | Initiator | READ, START |
 | Physician | Physician | READ  |
 | Accountant | Accounting | READ |
