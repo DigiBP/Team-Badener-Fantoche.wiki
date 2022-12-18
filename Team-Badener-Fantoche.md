@@ -19,6 +19,9 @@ Badener-Fantoche lab specializes in rapid analysis of pregnancy and blood test. 
 | Lab technician | Run examination; check and compile result |
 | Physician | Validate test result and consult patient  |
 | Accountant | Run calculation to prepare the invoice |
+| Customer (insurer) | Approved whether test report is claimable |
+| Customer (patient) | Patient who receives consultation |
+| Customer (physician) | Physician who provides consultation |
 
 | **Challenges of the manual business process** | **Impact** |
 |:------------:|--------|
@@ -48,7 +51,7 @@ Badener-Fantoche lab specializes in rapid analysis of pregnancy and blood test. 
 
 ![1712_fullprocess](https://user-images.githubusercontent.com/109915772/208263799-07aa9aa4-084f-4acc-ad31-81f307633d4d.png)
 
-During the digitalization process, the customer is defined as the healthcare providers (clinical / medical practices representatives) and payers (insurance providers).
+During the digitalization process, the customer is defined as the healthcare providers (clinical / medical practices representatives) and payers (insurance providers). Here, patient is part of the B2B2C business process and will not be considered as a customer in the bpmn diagram.
 
 The scenario begins when the customer fills in a patient's information on the **Blood Sample Registration** form that can be found on [Badener-Fantoche website](https://sites.google.com/view/team-badener-fantoche/home). Our website was built using [Google Sites](https://sites.google.com/) and the **Google Sheets** form was integrated into the website. 
 
