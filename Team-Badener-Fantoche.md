@@ -16,7 +16,7 @@ Badener-Fantoche lab specializes in rapid analysis of pregnancy and blood test. 
 | **Process Role** | **Task-list** |
 |:------------:|--------|
 | Admin     | Register, annotate, and record sample; send report, and inform patient about payment |
-| Lab researcher | Run examination; check and compile result |
+| Lab technician | Run examination; check and compile result |
 | Physician | Validate test result and consult patient  |
 | Accountant | Run calculation to prepare the invoice |
 
@@ -77,18 +77,21 @@ The accountant checks and approves the order (**Blood Sample Registration**) he/
 
 The accountant rejects any incomplete order. A token will move to service task "Cancel Order" for each rejection, which will trigger the **Webhooks**. With the UID (Business-Key), Camunda will be able to trace back to the correct column on **Lab Sheets** to identify the right customer's contact for mailing. Process instance is deleted on Camunda using REST-API (Delete).
 
-Auto-generated email to inform the customer about incomplete order:
+An auto-generated email to inform the customer about an incomplete order:
 ![WhatsApp Image 2022-12-18 at 16 28 02](https://user-images.githubusercontent.com/109915772/208306996-70a3cf2b-44ff-4d39-9ee1-8706740f9e35.jpeg)
-
-![image](https://user-images.githubusercontent.com/109915772/208306003-19ed4275-a861-4341-b67c-b6eb39cc5b3c.png)
 
 If the order is complete, the lab researcher proceeds to analyze the sample and make diagnosis interpretation based on the test result. 
 
+An approved order and its Business-Key
+![image](https://user-images.githubusercontent.com/109915772/208306003-19ed4275-a861-4341-b67c-b6eb39cc5b3c.png)
+
+
 ![image](https://user-images.githubusercontent.com/109915772/208306026-e5f2fe74-f164-47fb-a1f4-56f1b19ab24b.png)
 
-The lab researcher will fill in the result before sending it to the physician, an example is shown below for selected test "Blood":
+The lab researcher will fill in the result before sending it to the physician, an example is shown below for the selected "Blood test":
 ![image](https://user-images.githubusercontent.com/109915772/208306053-53e3beae-8d7a-4383-b1b5-0621b984011c.png)
 
+A table with test result for diagnosis purposes:
 | Number | Test Type               | Antigen Type | Rh Protein | hCG level | diagnosis |  
 |:------:|:-----------------------:|:------------:|:---------:|:---------:|:-----:| 
 | 1.     | Pregnancy Test          | - | - | "<5", "[5..25]", ">25" | "pregnant", "not pregnant", "invalid" | - | 
@@ -101,35 +104,34 @@ All test results must be validated by a physician. The physician will request a 
 
 ![image](https://user-images.githubusercontent.com/109915772/208306305-4b785f14-c4ca-439d-a36d-ce59eedb5e62.png)
 
-Auto-generated email to inform the customer about test result that aren't approved:
+An auto-generated email to inform the customer about a test result that aren't approved and next step:
 ![unvalidate test result](https://user-images.githubusercontent.com/109915772/208307076-2870d14c-a807-4809-9278-dc019fa42a03.jpeg)
 
 The diagnostic interpretation that has been validated by the physician shall proceed to the next process. An analysis report shall be generated with the invoice generated automatically based on the price list shown below. 
 
 ![image](https://user-images.githubusercontent.com/109915772/208097994-aea3ead5-f912-4e0c-903b-c1b7ac738e54.png)
 
+On **Decision Making Table** Price list for the different test:
 ![image](https://user-images.githubusercontent.com/109915772/208301416-3155acff-ab1d-47c7-b781-aed207621ec7.png)
 
 Both the report and invoice will be sent to the customer using **Make**.
 
-
-On the backend, the process is triggered by Camunda over **Webhooks**. During this step, Camunda sends the **Business-Key** and **process-instance-id** to **Make**. The Business-Key is then used to make a **REST-API (Post)** request to Camunda to ask for the test results and the total sum payable from the **Price List**. Both test result (also known as **Report**) and the price (**invoice**) will be issued together to the customer.
-
+An auto-generated email to inform the customer about a test result and invoice payment:
 ![lab test result and price ](https://user-images.githubusercontent.com/109915772/208307187-a4afa95a-cef1-4c06-a7d3-312a3055eb0a.jpeg)
 
+On the backend, the process is triggered by Camunda over **Webhooks**. During this step, Camunda sends the **Business-Key** and **process-instance-id** to **Make**. The Business-Key is then used to make a **REST-API (Post)** request to Camunda to ask for the test results and the total sum payable from the **Price List**. Both test result (also known as **Report**) and the price (**invoice**) will be issued together to the customer.
+![Make](https://user-images.githubusercontent.com/109915772/208308410-04e20e51-e047-4edb-aea3-b921cdef1eee.jpeg)
 
-
-_(Should align with what Sergio's will put in BPMN)_
 | Process Role | Group Type | Tasklist |
 |:------------:|:----------:|:--------:|
 | Engineer     | Engineer   | READ, START |
-| Lab researcher | Initiator | READ, START |
+| Lab technician | Initiator | READ, START |
 | Physician | Physician | READ  |
 | Accountant | Accounting | READ |
-| Customer | Customer   | READ  |bu
+| Customer | Customer   | READ  |
 
 ***
-With digitalization, the entire process has been reduced greatly (approximately 50%), the admin personal receives technical training to move up the process value chain.   
+With digitalization, the entire business process has been greatly reduced, approximately 50% reduced from 18 steps to only 8 steps to complete a laboratory test. Good news is the admin personnel whose role is automated gets to receive further training to move up the process value chain.   
 
 **Outcomes​**
 * Reduction in employee count through automation of administrative and repetitive tasks​
@@ -146,7 +148,7 @@ With digitalization, the entire process has been reduced greatly (approximately 
 
 **Future**
 
-For future, we would like to include bar code scanning to further digitalize the process and enhance process efficiency. Besides, we will evaluate a suitable type of data warehouse model to store customer's and confidential patient's data. With the data generated during the process, we will be able to extract and extrapolate information to perform different analytics (i.e., descriptive, predictive) that provides us with insights to make informed business decisions, ensure Audit-readiness, and improve customer's experiences in a secure manner.
+For future, we would like to include bar code scanning to further digitalize the process and enhance process efficiency. Besides, we will evaluate a suitable type of data warehouse model to store customer's and confidential patient's data. With the data generated during the process, we will be able to extract and extrapolate information to perform different analytics (i.e., descriptive, predictive) that provides us with insights to make informed business decisions, ensure Audit-readiness, and improve customer's experiences in a secure manner. 
 
 
 
