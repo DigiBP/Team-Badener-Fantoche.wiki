@@ -17,11 +17,11 @@ Badener-Fantoche lab specializes in rapid analysis of pregnancy and blood test. 
 |:------------:|--------|
 | Admin     | Register, annotate, and record sample; send report, and inform patient about payment |
 | Lab technician | Run examination; check and compile result |
-| Physician (in-house) | Validate test result and consult patient  |
+| Physician (in-house) | Validate test result and consult patient |
 | Accountant | Run calculation to prepare the invoice |
 | Customer (insurer) | Approved whether test report is claimable |
 | Customer (patient) | Patient who receives consultation |
-| Customer (physician) | Physician who provides consultation |
+| Customer (physician) | Patient referral |
 
 | **Challenges of the manual business process** | **Impact** |
 |:------------:|--------|
