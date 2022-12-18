@@ -76,8 +76,8 @@ The accountant checks and approves the order (**Blood Sample Registration**) he/
 
 The accountant rejects any incomplete order. A token will move to service task "Cancel Order" for each rejection, which will trigger the **Webhooks**. With the UID (Business-Key), Camunda will be able to trace back to the correct column on **Lab Sheets** to identify the right customer's contact for mailing. Process instance is deleted on Camunda using REST-API (Delete).
 
-Auto-generated email for incomplete order:
-![WhatsApp Image 2022-12-18 at 16 28 02](https://user-images.githubusercontent.com/109915772/208306663-55662379-80e3-4c9f-91b1-8b2f23a490f0.jpeg)
+Auto-generated email to inform the customer about incomplete order:
+![WhatsApp Image 2022-12-18 at 16 28 02](https://user-images.githubusercontent.com/109915772/208306996-70a3cf2b-44ff-4d39-9ee1-8706740f9e35.jpeg)
 
 ![image](https://user-images.githubusercontent.com/109915772/208306003-19ed4275-a861-4341-b67c-b6eb39cc5b3c.png)
 
@@ -100,6 +100,9 @@ All test results must be validated by a physician. The physician will request a 
 
 ![image](https://user-images.githubusercontent.com/109915772/208306305-4b785f14-c4ca-439d-a36d-ce59eedb5e62.png)
 
+Auto-generated email to inform the customer about test result that aren't approved:
+![unvalidate test result](https://user-images.githubusercontent.com/109915772/208307076-2870d14c-a807-4809-9278-dc019fa42a03.jpeg)
+
 The diagnostic interpretation that has been validated by the physician shall proceed to the next process. An analysis report shall be generated with the invoice generated automatically based on the price list shown below. 
 
 ![image](https://user-images.githubusercontent.com/109915772/208097994-aea3ead5-f912-4e0c-903b-c1b7ac738e54.png)
@@ -107,11 +110,12 @@ The diagnostic interpretation that has been validated by the physician shall pro
 ![image](https://user-images.githubusercontent.com/109915772/208301416-3155acff-ab1d-47c7-b781-aed207621ec7.png)
 
 Both the report and invoice will be sent to the customer using **Make**.
-![image](https://user-images.githubusercontent.com/115649575/208117023-d4ca6299-b3d2-40ff-ab3b-a34444ab64c3.png)
+
 
 On the backend, the process is triggered by Camunda over **Webhooks**. During this step, Camunda sends the **Business-Key** and **process-instance-id** to **Make**. The Business-Key is then used to make a **REST-API (Post)** request to Camunda to ask for the test results and the total sum payable from the **Price List**. Both test result (also known as **Report**) and the price (**invoice**) will be issued together to the customer.
 
-![image](![Lab Test Result](https://user-images.githubusercontent.com/109915772/208130326-7cdb5797-b39b-40b8-a059-7a69fb016b2e.png)
+![lab test result and price ](https://user-images.githubusercontent.com/109915772/208307187-a4afa95a-cef1-4c06-a7d3-312a3055eb0a.jpeg)
+
 
 
 _(Should align with what Sergio's will put in BPMN)_
