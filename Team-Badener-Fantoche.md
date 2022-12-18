@@ -124,17 +124,17 @@ _**An auto-generated email to inform the customer about a test result and invoic
 On the backend, the process is triggered by Camunda over **Webhooks**. During this step, Camunda sends the **Business-Key** and **process-instance-id** to **Make**. The Business-Key is then used to make a **REST-API (Post)** request to Camunda to ask for the test results and the total sum payable from the **Price List**. Both test result (also known as **Report**) and the price (**invoice**) will be issued together to the customer.
 ![Make](https://user-images.githubusercontent.com/109915772/208308410-04e20e51-e047-4edb-aea3-b921cdef1eee.jpeg)
 
-| Process Role | Group Type | Tasklist |
+| Process Owner | Group Type | Tasklist |
 |:------------:|:----------:|:--------:|
-| Lab technician | Initiator | READ, START |
-| Physician | Physician | READ  |
-| Accountant | Accounting | READ |
+| Lab technician | Lab team | READ |
+| Physician (internal) | Medical team | READ  |
+| Accountant | Initiator | READ, START |
 | Customer | Customer   | READ  |
 
 ***
 ### Evaluation and next step
 
-With digitalization, the entire business process and its process owner invoved has been reduced, approximately 50% reduced from 18 steps to only 8 steps to complete a laboratory test. Good news is the admin personnel whose role is automated gets to receive further training to move up the process value chain.   
+With digitalization, the entire business process and its process owner involved has been reduced, approximately 50% reduced from 18 steps to only 8 steps to complete a laboratory test. Good news is the admin personnel whose role is automated gets to receive further training to move up the process value chain.   
 
 **Outcomes​**
 * Reduction in employee count through automation of administrative and repetitive tasks​
