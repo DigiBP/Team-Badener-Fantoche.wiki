@@ -1,14 +1,19 @@
 # Team-Badener-Fantoche 
 Kui Hong Lim (Charlene) , Nino Bachmann, Paul Tanner, Sergio Guarino     
-### 
-### Introduction
+
+***
+
+##  Introduction
 Badener-Fantoche lab specializes in rapid analysis of pregnancy and blood test. Equipped with state-of-the-art laboratory equipment, Badener-Fantoche offers the fastest, cleanest, and friendliest testing lab.
 
-### The Business Process diagram of ***"Badener-Fantoche Lab"*** before digitalization:
+## 1. Process Discovery
+
+### As-Is Process Model
+
+**The Business Process diagram of "Badener-Fantoche Lab" before digitalization:**
 
 ![Manual_Process_Full](https://user-images.githubusercontent.com/109915772/208058331-02de77e9-5c51-427a-a4d0-ea700379bed9.jpg)
 
-### As-Is Process
 ||
 | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | When a sample is received, the admin will first register the sample, annotate it before record the sample information into the system. Subsequently, the sample analysis procedure is being assigned to a lab researcher who will first run the examination, then check and compile the result before sending it to the physician. The physician will later validate the test result. If the result is validated, patient will be consulted, else, a request of repeat examination will be made. Towards the end of the process, a report will be sent for insurance claim. If the claim is approved, an invoice will be issued to the payers from the accountant, else the patient will be informed via traditional method and channels (i.e. paperwork) to make the payment. When the payment is received, the patient file and its report will be stored and archived. |
@@ -23,6 +28,10 @@ Badener-Fantoche lab specializes in rapid analysis of pregnancy and blood test. 
 | Customer (patient) | Receive consultation |
 | Customer (physician) | Patient referral |
 
+***
+
+## 2. Process Analysis
+
 | **Challenges of the manual business process** | **Impact** |
 |:------------:|--------|
 | Human error due to manual processes​ | Lack of SOP which do not meet the Laboratory Audit |
@@ -30,7 +39,10 @@ Badener-Fantoche lab specializes in rapid analysis of pregnancy and blood test. 
 | Time consuming manual task | Makes repetitive administrative tasks uneconomical and tedious |
 
 ***
-**Our goals to digitalize the business process of Badener-Fantoche lab**: 
+
+## 3. Process Redesign
+
+Our goals to digitalize the business process of Badener-Fantoche lab: 
 
 | **Goal** | **Approach** |
 |:------------:|--------|
@@ -45,13 +57,17 @@ Badener-Fantoche lab specializes in rapid analysis of pregnancy and blood test. 
 4. Aiding in the manual diagnostic process with decision table​
 5. Streamlining and creating a digital collaborative workflow system from beginning to end​
 
-### To-Be Process:
+### To-Be Process Model
 
 **Digitalized Business process diagram of ***"Badener-Fantoche Lab"*** :**
 
 ![1712_fullprocess](https://user-images.githubusercontent.com/109915772/208263799-07aa9aa4-084f-4acc-ad31-81f307633d4d.png)
 
 During the digitalization process, the customer is defined as the healthcare providers (clinical / medical practices representatives) and payers (insurance providers). Here, patient is part of the B2B2C business process and will not be considered as a customer in the bpmn diagram.
+
+***
+
+##  4. Process Implementation
 
 The scenario begins when the customer fills in a patient's information on the **Blood Sample Registration** form that can be found on [Badener-Fantoche website](https://sites.google.com/view/team-badener-fantoche/home). Our website was built using [Google Sites](https://sites.google.com/) and the **Google Sheets** form was integrated into the website. 
 
@@ -132,7 +148,8 @@ On the backend, the process is triggered by Camunda over **Webhooks**. During th
 | Customer | Customer   | READ  |
 
 ***
-### Evaluation and next step
+
+## 5. Process Monitoring and evaluation
 
 With digitalization, the entire business process and its process owner involved has been reduced, approximately 50% reduced from 18 steps to only 8 steps to complete a laboratory test. Good news is the admin personnel whose role is automated gets to receive further training to move up the process value chain.   
 
@@ -149,7 +166,9 @@ With digitalization, the entire business process and its process owner involved 
 * Reduction in human error​
 * Improved reliability with less reliance on analog systems
 
-**Future**
+***
+
+## 6. Future
 
 For future, we would like to include bar code scanning to further digitalize the process and enhance process efficiency. Besides, we will evaluate a suitable type of data warehouse model to store customer's and confidential patient's data. With the data generated during the process, we will be able to extract and extrapolate information to perform different analytics (i.e., descriptive, predictive) that provides us with insights to make informed business decisions, ensure Audit-readiness, and improve customer's experiences in a secure manner. 
 
