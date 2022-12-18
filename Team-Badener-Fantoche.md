@@ -15,16 +15,16 @@ Badener-Fantoche lab specializes in rapid analysis of pregnancy and blood test. 
 
 | **Process Role** | **Task-list** |
 |:------------:|--------|
-| Admin     | register, annotate, and record sample; send report, and inform patient about payment |
-| Lab researcher | run, examination, check, and compile result |
-| Physician | validate the test result and consult patient  |
-| Accountant | run calculation to prepare the invoice |
+| Admin     | Register, annotate, and record sample; send report, and inform patient about payment |
+| Lab researcher | Run examination; check and compile result |
+| Physician | Validate test result and consult patient  |
+| Accountant | Run calculation to prepare the invoice |
 
 | **Challenges of the manual business process** | **Impact** |
 |:------------:|--------|
-| Human error due to manual processes​ | lack of SOP which do not meet the Laboratory Audit |
-| Reliance on analog system for workflow purposes​ | system is obsolete and inefficient |
-| Time consuming manual task | makes repetitive administrative tasks uneconomical and tedious |
+| Human error due to manual processes​ | Lack of SOP which do not meet the Laboratory Audit |
+| Reliance on analog system for workflow purposes​ | System is obsolete and inefficient |
+| Time consuming manual task | Makes repetitive administrative tasks uneconomical and tedious |
 
 ***
 **Our goals to digitalize the business process of Badener-Fantoche lab**: 
@@ -32,11 +32,11 @@ Badener-Fantoche lab specializes in rapid analysis of pregnancy and blood test. 
 | **Goal** | **Approach** |
 |:------------:|--------|
 | **Reduce costs** | ​Reducing common errors and number of times human work on manual tasks will lead to cost efficiency |
-| **Increase efficiency** |​ Standardize and automate repetitive manual tasks (i.e. supporting process) to meet industry regulation and compliance |
-| **Increase reliability**​ | With standardized and automated process flow could increase customer's satisfaction, thus increase business reliability |
+| **Increase efficiency** |​ Standardize and automate repetitive manual tasks (i.e., supporting process) to meet industry regulation and compliance |
+| **Increase reliability**​ | Standardized and automated process flow could increase customer's satisfaction, thus increase business reliability |
 
 **Steps taken to achieve a digitalized business process**:​ 
-1. Digitalization of sample registration process​
+1. Digitalization of blood sample registration process​
 2. Automation of invoicing process​
 3. Automation of result reporting process​
 4. Aiding in the manual diagnostic process with decision table​
@@ -44,14 +44,16 @@ Badener-Fantoche lab specializes in rapid analysis of pregnancy and blood test. 
 
 ### To-Be Process:
 
+**Digitalized Business process diagram of ***"Badener-Fantoche Lab"*** :**
+
+![1712_fullprocess](https://user-images.githubusercontent.com/109915772/208263799-07aa9aa4-084f-4acc-ad31-81f307633d4d.png)
+
 During the digitalization process, the customer is defined as the healthcare providers (clinical / medical practices representatives) and payers (insurance providers).
 
-The scenario begins when the customer fills in a patient's information on the **Blood Sample Registration** form that can be found on [Badener-Fantoche website](https://sites.google.com/view/team-badener-fantoche/home). 
+The scenario begins when the customer fills in a patient's information on the **Blood Sample Registration** form that can be found on [Badener-Fantoche website](https://sites.google.com/view/team-badener-fantoche/home). Our website was built using [Google Sites](https://sites.google.com/) and the **Google Sheets** form was integrated into the website. 
 
 The customer fills in all necessary information in the form and submit it: 
 ![Web capture_15-12-2022_14549_docs google com](https://user-images.githubusercontent.com/109915772/207886788-65e72a8a-9592-4920-b425-69a405df339e.jpeg)
-
-Our website was built using [Google Sites](https://sites.google.com/) and the **Google Sheets** form was integrated into the website. 
 
 Once submitted, **Blood Sample Registration** form makes a web request on **Make** (formerly Integromat) and triggers the **Start** event in our process model on Camunda bpmn. Information provided on **Blood Sample Registration** are automatically saved on **Google sheets**. Each registration form generates its own UID (Unique Identifier) during the submission. The selected test type (i.e., Pregnancy test) and the UID (which will appear as Business-Key on Camunda Cockpit) will be sent to Camunda.
 
@@ -67,29 +69,36 @@ The laboratory conducts the following tests:
 A **Lab Sheets** created on **Google Sheets** records all the registration automatically each time a form is submitted, as below:
 ![image](https://user-images.githubusercontent.com/109915772/208249527-f79f32be-a113-4e1c-983c-8905cbd54ff5.png)
 
-### Digitalized Business process diagram of ***"Badener-Fantoche Lab"*** :
-
-![1712_fullprocess](https://user-images.githubusercontent.com/109915772/208263799-07aa9aa4-084f-4acc-ad31-81f307633d4d.png)
-
 The accountant checks and approves the order (**Blood Sample Registration**) he/she has received from the customer. If the **order is incomplete**, the accountant will reject the order, and the customer will be informed automatically over email. 
 
-![image](https://user-images.githubusercontent.com/115649575/208114745-4c7accf0-550d-484d-9334-6999a35dbbe1.png)
+![image](https://user-images.githubusercontent.com/109915772/208305514-273b09d4-de79-4aee-afe5-c74c3d30a36a.png)
+![image](https://user-images.githubusercontent.com/109915772/208305683-625195e9-a1fb-4a19-849e-d3ef094335ea.png)
+
 The accountant rejects any incomplete order. A token will move to service task "Cancel Order" for each rejection, which will trigger the **Webhooks**. With the UID (Business-Key), Camunda will be able to trace back to the correct column on **Lab Sheets** to identify the right customer's contact for mailing. Process instance is deleted on Camunda using REST-API (Delete).
 
-![image](https://user-images.githubusercontent.com/109915772/208090538-73fd1997-7c50-4f2f-8a18-0659b8ddf581.png)
+Auto-generated email for incomplete order:
+![WhatsApp Image 2022-12-18 at 16 28 02](https://user-images.githubusercontent.com/109915772/208306663-55662379-80e3-4c9f-91b1-8b2f23a490f0.jpeg)
 
-If the order is complete, the lab researcher proceeds to analyze the sample and make diagnosis interpretation based on the test result. The lab researcher will fill in the result before sending it to the physician.
+![image](https://user-images.githubusercontent.com/109915772/208306003-19ed4275-a861-4341-b67c-b6eb39cc5b3c.png)
+
+If the order is complete, the lab researcher proceeds to analyze the sample and make diagnosis interpretation based on the test result. 
+
+![image](https://user-images.githubusercontent.com/109915772/208306026-e5f2fe74-f164-47fb-a1f4-56f1b19ab24b.png)
+
+The lab researcher will fill in the result before sending it to the physician, an example is shown below for selected test "Blood":
+![image](https://user-images.githubusercontent.com/109915772/208306053-53e3beae-8d7a-4383-b1b5-0621b984011c.png)
 
 | Number | Test Type               | Antigen Type | Rh Protein | hCG level | diagnosis |  
 |:------:|:-----------------------:|:------------:|:---------:|:---------:|:-----:| 
 | 1.     | Pregnancy Test          | - | - | "<5", "[5..25]", ">25" | "pregnant", "not pregnant", "invalid" | - | 
 | 2.     | Blood Type Test         | "A", "B", "AB", "None" | "Yes", "No" | - | "A positive", "A negative", "B positive", "O positive", "O negative", "AB positive", "AB negative", "invalid" |
 
-
+On **Decision Making Table** test diagnosis appears as below:
 ![image](https://user-images.githubusercontent.com/109915772/208168491-9905e90b-d9db-4e7c-beb4-253d1fb2eb48.png)
 
-All test results must be validated by a physician. The physician will request a re-examination from the lab team if the he/she feels that the analysis is invalid. Here, an intermediate **Conditional Boundary Event** was built to check if the application was changed (for this process we set the counter to 2), then the corresponding user task will be interrupted: There is a limit of 2 re-examinations request and if the test result is still not validate, the customer will be informed that more samples are required. This is done automatically over **Make** using the same principals as described above **order is incomplete**.
-![image](https://user-images.githubusercontent.com/109915772/208092336-2f7461c3-b2ca-4af3-bcb3-7eef1a85968a.png)
+All test results must be validated by a physician. The physician will request a re-examination from the lab team if the he/she feels that the analysis is invalid. Here, an intermediate **Conditional Boundary Event** was built to check if the validation status was changed (for this process we set the counter to 2), then the corresponding user task will be interrupted: There is a limit of 2 re-examinations request and if the test result is still not validated, the customer will be informed that more samples are required. This is done automatically over **Make** using the same principals as described above **order is incomplete**.
+
+![image](https://user-images.githubusercontent.com/109915772/208306305-4b785f14-c4ca-439d-a36d-ce59eedb5e62.png)
 
 The diagnostic interpretation that has been validated by the physician shall proceed to the next process. An analysis report shall be generated with the invoice generated automatically based on the price list shown below. 
 
