@@ -91,10 +91,11 @@ If the order is complete, the lab researcher proceeds to analyze the sample and 
 All test results must be validated by a physician. The physician will request a re-examination from the lab team if the he/she feels that the analysis is invalid. Here, an intermediate **Conditional Boundary Event** was built to check if the application was changed (for this process we set the counter to 2), then the corresponding user task will be interrupted: There is a limit of 2 re-examinations request and if the test result is still not validate, the customer will be informed that more samples are required. This is done automatically over **Make** using the same principals as described above **order is incomplete**.
 ![image](https://user-images.githubusercontent.com/109915772/208092336-2f7461c3-b2ca-4af3-bcb3-7eef1a85968a.png)
 
-The diagnostic interpretation that has been validated by the physician shall proceed to the next process. An analysis report shall be generated with the invoice generated automatically from the price list shown below. 
-_DMN Price_
+The diagnostic interpretation that has been validated by the physician shall proceed to the next process. An analysis report shall be generated with the invoice generated automatically based on the price list shown below. 
 
 ![image](https://user-images.githubusercontent.com/109915772/208097994-aea3ead5-f912-4e0c-903b-c1b7ac738e54.png)
+
+![image](https://user-images.githubusercontent.com/109915772/208301416-3155acff-ab1d-47c7-b781-aed207621ec7.png)
 
 Both the report and invoice will be sent to the customer using **Make**.
 ![image](https://user-images.githubusercontent.com/115649575/208117023-d4ca6299-b3d2-40ff-ab3b-a34444ab64c3.png)
