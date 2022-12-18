@@ -132,6 +132,8 @@ On the backend, the process is triggered by Camunda over **Webhooks**. During th
 | Customer | Customer   | READ  |
 
 ***
+### Evaluation and next step
+
 With digitalization, the entire business process and its process owner invoved has been reduced, approximately 50% reduced from 18 steps to only 8 steps to complete a laboratory test. Good news is the admin personnel whose role is automated gets to receive further training to move up the process value chain.   
 
 **Outcomes​**
