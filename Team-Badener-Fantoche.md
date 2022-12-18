@@ -67,7 +67,8 @@ The laboratory conducts the following tests:
 | 2.     | Blood Type Test         | 
 
 A **Lab Sheets** created on **Google Sheets** records all the registration automatically each time a form is submitted, as below:
-![image](https://user-images.githubusercontent.com/109915772/208249527-f79f32be-a113-4e1c-983c-8905cbd54ff5.png)
+
+![image](https://user-images.githubusercontent.com/109915772/208307877-3eff9ea5-2bf4-45f5-94ef-e39f2117db19.png)
 
 The accountant checks and approves the order (**Blood Sample Registration**) he/she has received from the customer. If the **order is incomplete**, the accountant will reject the order, and the customer will be informed automatically over email. 
 
