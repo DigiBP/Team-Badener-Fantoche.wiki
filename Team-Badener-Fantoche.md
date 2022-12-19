@@ -172,7 +172,7 @@ With digitalization, the entire business process and its process owner involved 
 
 ## 6. FUTURE
 
-For future, we would like to include bar code scanning to further digitalize the process and enhance process efficiency. Besides, we will evaluate a suitable type of data warehouse model to store customer's and confidential patient's data. With the data generated during the process, we will be able to extract and extrapolate information to perform different analytics (i.e., descriptive, predictive) that provides us with insights to make informed business decisions, ensure Audit-readiness, and improve customer's experiences in a secure manner. 
+With state-of-the-art equipment, we would like to increase the number of test for our customers, include bar code scanning and add decision table for insurable test to further digitalize the process and enhance process efficiency. Besides, we will evaluate a suitable type of data warehouse model to store customer's and confidential patient's data. With the data generated during the process, we will be able to extract and extrapolate information to perform different analytics (i.e., descriptive, predictive) that provides us with insights to make informed business decisions, ensure audit-readiness, and improve customer's experiences in a secure manner. 
 
 
 
