@@ -1,5 +1,5 @@
 # Team-Badener-Fantoche 
-Kui Hong Lim (Charlene) :cherry_blossom: , Nino Bachmann :tulip:, Paul Tanner :maple_leaf:, Sergio Guarino :four_leaf_clover:       
+Kui Hong Lim (Charlene) :cherry_blossom: Nino Bachmann :tulip: Paul Tanner :maple_leaf: Sergio Guarino :four_leaf_clover:       
 
 ***
 
