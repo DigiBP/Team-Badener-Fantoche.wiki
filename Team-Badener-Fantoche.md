@@ -142,7 +142,7 @@ _**An auto-generated email to inform the customer about a test result and invoic
 On the backend, the process is triggered by Camunda over **Webhooks**. During this step, Camunda sends the **Business-Key** and **process-instance-id** to **Make**. The Business-Key is then used to make a **REST-API (Post)** request to Camunda to ask for the test results and the total sum payable from the **Price List**. Both test result (also known as **Report**) and the price (**invoice**) will be issued together to the customer.
 ![Make](https://user-images.githubusercontent.com/109915772/208308410-04e20e51-e047-4edb-aea3-b921cdef1eee.jpeg)
 
-| Process Owner | Group Type | Task list |
+| Process Owner | Group Type | Task-list |
 |:------------:|:----------:|:--------:|
 | Lab technician | Lab team | READ |
 | Physician (in-house) | Medical team | READ  |
