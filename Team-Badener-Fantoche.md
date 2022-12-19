@@ -3,7 +3,7 @@ Kui Hong Lim (Charlene) :cherry_blossom: Nino Bachmann :tulip: Paul Tanner :mapl
 
 ***
 
-##  Introduction
+##  INTRODUCTION
 Badener-Fantoche lab specializes in rapid analysis of pregnancy and blood test. Equipped with state-of-the-art laboratory equipment, Badener-Fantoche offers the fastest, cleanest, and friendliest testing lab.
 
 ## 1. Process Discovery
@@ -29,7 +29,7 @@ Badener-Fantoche lab specializes in rapid analysis of pregnancy and blood test. 
 
 ***
 
-## 2. Process Analysis (Overview)
+## 2. PROCESS ANALYSIS (OVERVIEW) 
 
 | **Challenges of the manual business process** | **Impact** |
 |:------------:|--------|
@@ -39,7 +39,7 @@ Badener-Fantoche lab specializes in rapid analysis of pregnancy and blood test. 
 
 ***
 
-## 3. Process Redesign (Overview)
+## 3. PROCESS REDESIGN (OVERVIEW) 
 
 Our goals to digitalize the business process of Badener-Fantoche lab: 
 
@@ -66,7 +66,7 @@ During the digitalization process, the customer is defined as the healthcare pro
 
 ***
 
-##  4. Process Implementation
+##  4. PROCESS IMPLEMENTATION 
 
 The scenario begins when the customer fills in a patient's information on the **Blood Sample Registration** form that can be found on [Badener-Fantoche website](https://sites.google.com/view/team-badener-fantoche/home). Our website was built using [Google Sites](https://sites.google.com/) and the **Google Sheets** form was integrated into the website. 
 
@@ -151,7 +151,7 @@ On the backend, the process is triggered by Camunda over **Webhooks**. During th
 
 ***
 
-## 5. Process Monitoring and evaluation
+## 5. PROCESS MONITORING & EVALUATION 
 
 With digitalization, the entire business process and its process owner involved has been reduced, approximately 50% reduced from 18 steps to only 8 steps to complete a laboratory test. Good news is the admin personnel whose role is automated gets to receive further training to move up the process value chain.   
 
@@ -170,7 +170,7 @@ With digitalization, the entire business process and its process owner involved 
 
 ***
 
-## 6. Future
+## 6. FUTURE
 
 For future, we would like to include bar code scanning to further digitalize the process and enhance process efficiency. Besides, we will evaluate a suitable type of data warehouse model to store customer's and confidential patient's data. With the data generated during the process, we will be able to extract and extrapolate information to perform different analytics (i.e., descriptive, predictive) that provides us with insights to make informed business decisions, ensure Audit-readiness, and improve customer's experiences in a secure manner. 
 
